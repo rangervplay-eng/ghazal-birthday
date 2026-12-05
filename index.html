@@ -1,0 +1,875 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تولدت مبارک 🌙</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+/* صفحه اول */
+#intro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    background: radial-gradient(circle at 50% 40%, #792b46, #351323 75%);
+    color: white;
+    padding: 20px;
+    transition: opacity .7s ease;
+}
+
+.numbers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    direction: ltr;
+}
+
+.number-card {
+    width: 125px;
+    height: 145px;
+    border: 1px solid #ffffff35;
+    border-radius: 25px;
+    background: #ffffff12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    font-weight: 800;
+    box-shadow: 0 15px 40px #0003;
+    backdrop-filter: blur(10px);
+}
+
+#target {
+    color: #ffe2b7;
+    border-color: #f7c58c77;
+}
+
+#dragNumber {
+    background: linear-gradient(145deg, #f8d7b1, #d99a78);
+    color: #4a2030;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    box-shadow: 0 12px 35px #0004;
+    z-index: 5;
+}
+
+#dragNumber:active {
+    cursor: grabbing;
+}
+
+.instruction {
+    font-size: 17px;
+    color: #ffe6d8;
+    text-align: center;
+}
+
+/* صفحه تولد */
+#birthday {
+    display: none;
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: column;
+    padding: 35px 15px 25px;
+    color: white;
+    background:
+        radial-gradient(ellipse at 50% 85%, #263c70 0%, transparent 48%),
+        linear-gradient(180deg, #071329 0%, #101e3d 55%, #172b50 100%);
+    isolation: isolate;
+}
+
+/* ماه */
+.moon {
+    position: absolute;
+    top: 65px;
+    right: 12%;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #fff1c9;
+    box-shadow:
+        0 0 20px #fff1c988,
+        0 0 60px #fff1c955,
+        0 0 100px #fff1c922;
+    z-index: -1;
+}
+
+.moon::after {
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: -15px;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #0a1832;
+}
+
+/* ستاره‌ها */
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff7dc;
+    box-shadow: 0 0 7px 2px #fff8d866;
+    animation: twinkle 2.5s infinite ease-in-out alternate;
+}
+
+.star.big {
+    width: 5px;
+    height: 5px;
+    box-shadow: 0 0 12px 3px #fff7d988;
+}
+
+@keyframes twinkle {
+    from { opacity: .25; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+/* متن‌ها */
+.date {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #c5d6fa;
+    margin-bottom: 7px;
+}
+
+.heading {
+    font-size: clamp(29px, 7vw, 43px);
+    font-weight: 800;
+    color: #fff0d0;
+    text-shadow: 0 0 25px #f4d49b55;
+    text-align: center;
+}
+
+.subtitle {
+    color: #d3def4;
+    font-size: 14px;
+    margin-top: 5px;
+    text-align: center;
+}
+
+/* جایگاه کیک */
+.cake-area {
+    position: relative;
+    width: min(340px, 94vw);
+    height: 340px;
+    flex-shrink: 0;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: cakeFloat 3.5s ease-in-out infinite;
+    z-index: 2;
+}
+
+@keyframes cakeFloat {
+    0%, 100% { transform: translateY(-8px); }
+    50% { transform: translateY(-15px); }
+}
+
+.cake-halo {
+    position: absolute;
+    width: 290px;
+    height: 100px;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #8ebaff24;
+    filter: blur(25px);
+    pointer-events: none;
+}
+
+.cake-svg {
+    width: 100%;
+    max-width: 330px;
+    overflow: visible;
+    filter: drop-shadow(0 18px 22px #02081788);
+    position: relative;
+    z-index: 2;
+}
+
+.cake-slice {
+    cursor: pointer;
+    transform-box: view-box;
+    transform-origin: 160px 128px;
+    transition: transform .65s cubic-bezier(.2,.8,.2,1), opacity .55s ease;
+    outline: none;
+}
+
+.cake-slice:focus-visible path:first-child {
+    stroke: #fff6cf;
+    stroke-width: 3;
+}
+
+.cake-slice.removing {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cake-instruction {
+    position: absolute;
+    bottom: 2px;
+    width: 100%;
+    text-align: center;
+    color: #dce8ff;
+    font-size: 13px;
+    text-shadow: 0 2px 12px #0008;
+    z-index: 3;
+}
+
+.cake-counter {
+    position: absolute;
+    bottom: 27px;
+    color: #fff0d0;
+    font-size: 12px;
+    opacity: .85;
+    z-index: 3;
+}
+
+#starHeart {
+    display: none;
+    position: relative;
+    width: min(340px, 92vw);
+    height: 320px;
+    margin-top: 8px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    animation: heartAppear 1.4s ease both;
+    z-index: 2;
+}
+
+#starHeart.show {
+    display: flex;
+}
+
+#starHeart svg {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(280px, 78vw);
+    height: 225px;
+    overflow: visible;
+    filter: drop-shadow(0 0 18px #f7d88b66);
+}
+
+.heart-number {
+    position: absolute;
+    top: 77px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff0c8;
+    font-size: clamp(40px, 12vw, 48px);
+    font-weight: 800;
+    text-shadow: 0 0 15px #ffe6a8, 0 0 38px #f3c76c99;
+    animation: heartGlow 2s ease-in-out infinite alternate;
+}
+
+.birthday-message {
+    position: absolute;
+    top: 232px;
+    left: 0;
+    width: 100%;
+    padding: 0 9px;
+    color: #fff0d7;
+    text-align: center;
+    font-size: clamp(12px, 3.7vw, 15px);
+    line-height: 1.9;
+    font-weight: 500;
+    text-shadow: 0 2px 12px #0009;
+}
+
+@keyframes heartAppear {
+    from { opacity: 0; transform: scale(.65); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes heartGlow {
+    from { text-shadow: 0 0 12px #ffe6a8, 0 0 24px #f3c76c66; }
+    to { text-shadow: 0 0 22px #fff2c2, 0 0 48px #f3c76cbb; }
+}
+
+@media (max-height: 760px) {
+    #birthday { padding-top: 14px; padding-bottom: 12px; }
+    .moon { top: 30px; }
+    .date { margin-bottom: 4px; }
+    .heading { font-size: clamp(27px, 6vw, 34px); }
+    .subtitle { margin-top: 2px; }
+    .cake-area { height: min(310px, 47vh); margin-top: 0; }
+    .cake-svg { max-height: min(290px, 44vh); }
+    #starHeart { height: 300px; margin-top: 0; }
+    .birthday-message { top: 222px; }
+}
+
+@media (max-width: 380px) {
+    .number-card {
+        width: 105px;
+        height: 125px;
+        font-size: 55px;
+    }
+    .numbers { gap: 20px; }
+    .cake-area { transform: scale(.9); }
+}
+
+@media (max-height: 620px) {
+    #birthday { padding-top: 8px; }
+    .date { font-size: 11px; }
+    .heading { font-size: 26px; }
+    .cake-area { height: 265px; }
+    .cake-svg { max-height: 250px; }
+    #starHeart { height: 285px; }
+    #starHeart svg { height: 205px; }
+    .heart-number { top: 69px; }
+    .birthday-message { top: 205px; font-size: 12px; }
+}
+@media (max-width: 380px) {
+    .cake-area { width: 310px; }
+    .cake-svg { width: 100%; }
+}
+
+.candle { cursor: pointer; }
+.candle.extinguished path { opacity: 0 !important; transition: opacity .25s ease; }
+#giftBox.open #giftLid { transform: translate(-8px,-34px) rotate(-24deg); }
+#giftBox.open { animation: giftPop .7s ease; }
+@keyframes giftPop { 0% { transform:scale(.92); } 65% { transform:scale(1.05); } 100% { transform:scale(1); } }
+
+.music-fallback {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 20;
+    display: none;
+    border: 1px solid #ffffff55;
+    border-radius: 999px;
+    padding: 9px 14px;
+    color: #fff4df;
+    background: #172b50dd;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="birthdayMusic" src="music.mp3" preload="auto" loop></audio>
+
+
+<button class="music-fallback" id="musicFallback" type="button">▶ پخش آهنگ</button>
+
+<section id="intro">
+    <div class="numbers">
+        <div class="number-card" id="target">۱۸</div>
+        <div class="number-card" id="dragNumber">۹</div>
+    </div>
+    <p class="instruction">لطفاً ۹ رو روی ۱۸ بذار 🌸</p>
+</section>
+
+<section id="birthday">
+    <div class="stars" id="stars"></div>
+    <div class="moon"></div>
+
+    <div class="date">۱۶ آذر ۱۴۰۵</div>
+    <h1 class="heading">تولدت مبارک</h1>
+    <p class="subtitle">دختر خوش‌قلب و مهربون</p>
+
+    <div class="cake-area" id="cakeArea">
+        <div class="cake-halo"></div>
+        <svg class="cake-svg" id="cakeSvg" viewBox="0 0 320 300" role="group" aria-label="کیک تولد هشت تکهی؛ برای برداشتن هر تکه روی آن بزن">
+            <defs>
+                <linearGradient id="cakeBase" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f8dce4"/>
+                    <stop offset=".48" stop-color="#d993ae"/>
+                    <stop offset="1" stop-color="#a95e82"/>
+                </linearGradient>
+                <linearGradient id="sliceA" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fff0e8"/>
+                    <stop offset=".55" stop-color="#f3c7d4"/>
+                    <stop offset="1" stop-color="#d98eaa"/>
+                </linearGradient>
+                <linearGradient id="sliceB" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ffe9d9"/>
+                    <stop offset=".6" stop-color="#eeb8ca"/>
+                    <stop offset="1" stop-color="#c77d9d"/>
+                </linearGradient>
+                <radialGradient id="cakeTop" cx=".35" cy=".25" r=".8">
+                    <stop offset="0" stop-color="#fff8ef"/>
+                    <stop offset=".7" stop-color="#f6dce5"/>
+                    <stop offset="1" stop-color="#d99ab3"/>
+                </radialGradient>
+                <linearGradient id="plateGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f3f5ff"/>
+                    <stop offset="1" stop-color="#899cbe"/>
+                </linearGradient>
+            </defs>
+
+            <!-- بشقاب و بدنه‌ی کیک -->
+            <ellipse cx="160" cy="231" rx="137" ry="25" fill="url(#plateGrad)" opacity=".95"/>
+            <ellipse cx="160" cy="225" rx="119" ry="17" fill="#dce6fa" opacity=".8"/>
+            <!-- بدنه‌ی مشترک حذف شده؛ هر تکه، دیواره‌ی مستقل خودش را دارد -->
+            <ellipse cx="160" cy="184" rx="105" ry="40" fill="#8f4c70" opacity=".18"/>
+            <g id="cakeSlices"></g>
+
+            <!-- شمع‌ها -->
+            <g id="cakeCandles" style="cursor:pointer;">
+                <g class="candle" transform="translate(137 65)">
+                    <rect x="0" y="12" width="9" height="43" rx="3" fill="#fff0dc"/>
+                    <path d="M4.5 10 C-7 -2 9 -15 5 0 C15 -5 14 8 4.5 10Z" fill="#ffb84e">
+                        <animate attributeName="opacity" values=".75;1;.8" dur=".8s" repeatCount="indefinite"/>
+                    </path>
+                </g>
+                <g class="candle" transform="translate(157 54)">
+                    <rect x="0" y="12" width="9" height="54" rx="3" fill="#f3c4d4"/>
+                    <path d="M4.5 10 C-7 -2 9 -15 5 0 C15 -5 14 8 4.5 10Z" fill="#ffd36f">
+                        <animate attributeName="opacity" values=".8;1;.7" dur=".7s" repeatCount="indefinite"/>
+                    </path>
+                </g>
+                <g class="candle" transform="translate(177 65)">
+                    <rect x="0" y="12" width="9" height="43" rx="3" fill="#fff0dc"/>
+                    <path d="M4.5 10 C-7 -2 9 -15 5 0 C15 -5 14 8 4.5 10Z" fill="#ffb84e">
+                        <animate attributeName="opacity" values=".7;1;.8" dur=".9s" repeatCount="indefinite"/>
+                    </path>
+                </g>
+            </g>
+        </svg>
+        <div class="cake-counter" id="cakeCounter" style="display:none;">۸ تکه مونده</div>
+        <div class="cake-instruction" id="cakeInstruction" style="display:none;">روی کیک بزن تا تکه‌ها یکی‌یکی کم بشن ✨</div>
+    </div>
+    <div id="candlePrompt" class="cake-instruction" style="position:relative; bottom:auto; margin-top:-2px; line-height:2; z-index:4;">
+        👑اول یه آرزو بکن👑<br>
+        🕯️روی شمع ها بزن تا خاموش بشه🕯️
+    </div>
+
+    <div id="giftStage" style="display:none; width:min(340px,94vw); margin-top:22px; text-align:center; z-index:5;">
+        <div id="giftBox" role="button" tabindex="0" aria-label="باز کردن جعبه هدیه"
+             style="width:230px; height:180px; margin:0 auto 18px; position:relative; cursor:pointer; filter:drop-shadow(0 16px 24px #0008);">
+            <div style="position:absolute; left:18px; right:18px; bottom:0; height:112px; border-radius:10px 10px 16px 16px; background:linear-gradient(145deg,#f6c5d3,#c9789a); border:2px solid #ffe7ed; overflow:hidden;">
+                <div style="position:absolute; left:calc(50% - 13px); top:0; width:26px; height:100%; background:linear-gradient(90deg,#d7a34f,#ffe6a2,#c98b35);"></div>
+            </div>
+            <div style="position:absolute; left:8px; right:8px; bottom:100px; height:27px; border-radius:8px; background:linear-gradient(180deg,#ffe0e9,#d98ca8); border:2px solid #fff0f4;"></div>
+            <div id="giftLid" style="position:absolute; left:4px; right:4px; bottom:122px; height:35px; border-radius:8px; background:linear-gradient(180deg,#ffe8ef,#d98ca8); border:2px solid #fff0f4; transform-origin:15% 100%; transition:transform .8s ease;">
+                <div style="position:absolute; left:calc(50% - 13px); top:0; width:26px; height:100%; background:linear-gradient(90deg,#d7a34f,#ffe6a2,#c98b35);"></div>
+                <div style="position:absolute; left:calc(50% - 28px); top:-29px; width:56px; height:34px; border:8px solid #e6b65f; border-radius:50% 50% 8px 50%; transform:rotate(-18deg);"></div>
+                <div style="position:absolute; left:calc(50% - 28px); top:-29px; width:56px; height:34px; border:8px solid #e6b65f; border-radius:50% 50% 50% 8px; transform:rotate(18deg);"></div>
+            </div>
+        </div>
+        <p id="giftPrompt" style="display:none; color:#fff0d7; font-size:16px; line-height:2; text-shadow:0 2px 12px #0009;">برای بهترین روز سال 🎁<br>اگه خواستی فیلم زیبای<br><strong>Little Women</strong> رو ببین 🌸</p>
+        <div id="giftActions" style="display:flex; flex-direction:row-reverse; justify-content:space-between; align-items:center; gap:10px; width:100%; margin-top:18px; direction:rtl;">
+            <a id="filmLink" href="https://www.filimo.com/m/pgRcj/%D8%B2%D9%86%D8%A7%D9%86_%DA%A9%D9%88%DA%86%D9%83" target="_blank" rel="noopener noreferrer"
+               style="display:none; margin:0; width:max-content; max-width:58%; padding:10px 18px; border-radius:999px; color:#432238; background:linear-gradient(135deg,#ffe6b7,#e9b7c8); text-decoration:none; font-weight:700; text-align:center;">
+               تماشای فیلم
+            </a>
+            <button id="returnToCake" type="button"
+               style="display:none; margin:0; border:1px solid #ffffff66; border-radius:999px; padding:10px 22px; color:#fff4df; background:#ffffff18; font:inherit; cursor:pointer; white-space:nowrap;">
+               ادامه ✨
+            </button>
+        </div>
+    </div>
+
+    <div id="starHeart" aria-live="polite">
+        <svg viewBox="0 0 280 245" aria-hidden="true">
+            <defs>
+                <filter id="glow">
+                    <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+            </defs>
+            <path d="M140 218 C119 198 30 143 30 83 C30 31 94 13 140 65 C186 13 250 31 250 83 C250 143 161 198 140 218Z"
+                  fill="#f5d98d" opacity=".07" stroke="#ffe8aa" stroke-width="1.5" filter="url(#glow)"/>
+            <g id="heartStars" fill="#fff0bd" filter="url(#glow)"></g>
+        </svg>
+        <div class="heart-number">۱۹</div>
+        <p class="birthday-message">تولدت مبارک🎊 امیدوارم این سال جدید زندگی‌ات پر از شادی، موفقیت و لحظه‌های شیرین باشه👑🌸</p>
+    </div>
+</section>
+
+<script>
+const intro = document.getElementById('intro');
+const birthday = document.getElementById('birthday');
+const dragNumber = document.getElementById('dragNumber');
+const target = document.getElementById('target');
+
+let dragging = false;
+let startX = 0;
+let startY = 0;
+let moved = false;
+
+dragNumber.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    dragNumber.setPointerCapture(e.pointerId);
+});
+
+dragNumber.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+
+    dragNumber.style.transform = `translate(${dx}px, ${dy}px)`;
+});
+
+dragNumber.addEventListener('pointerup', (e) => {
+    if (!dragging) return;
+    dragging = false;
+
+    const a = target.getBoundingClientRect();
+    const b = dragNumber.getBoundingClientRect();
+
+    const overlap =
+        b.left < a.right &&
+        b.right > a.left &&
+        b.top < a.bottom &&
+        b.bottom > a.top;
+
+    if (overlap) {
+        target.textContent = '۱۹';
+        dragNumber.style.display = 'none';
+
+        // شروع موسیقی دقیقاً بعد از قرار گرفتن ۹ روی ۱۸؛ پخش تا پایان سایت تکرار می‌شود
+        const birthdayMusic = document.getElementById('birthdayMusic');
+        if (birthdayMusic) {
+            birthdayMusic.loop = true;
+            birthdayMusic.currentTime = 0;
+            birthdayMusic.play().catch(() => {
+                // در صورت محدودیت مرورگر، کاربر می‌تواند از دکمهٔ پخش استفاده کند.
+            });
+        }
+
+        setTimeout(() => {
+            intro.style.opacity = '0';
+
+            setTimeout(() => {
+                intro.style.display = 'none';
+                birthday.style.display = 'flex';
+                createStars();
+            }, 700);
+        }, 650);
+    } else {
+        dragNumber.style.transform = 'translate(0, 0)';
+    }
+});
+
+function createStars() {
+    const container = document.getElementById('stars');
+    container.innerHTML = '';
+
+    for (let i = 0; i < 95; i++) {
+        const star = document.createElement('span');
+        star.className = 'star' + (Math.random() > .83 ? ' big' : '');
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.animationDuration = (1.5 + Math.random() * 2.5) + 's';
+        container.appendChild(star);
+    }
+}
+
+// خاموش‌کردن شمع‌ها و نمایش جعبه‌ی هدیه
+const candleGroups = Array.from(document.querySelectorAll('#cakeCandles .candle'));
+const candlePrompt = document.getElementById('candlePrompt');
+const giftStage = document.getElementById('giftStage');
+const giftBox = document.getElementById('giftBox');
+const filmLink = document.getElementById('filmLink');
+const returnToCake = document.getElementById('returnToCake');
+let extinguishedCandles = 0;
+let giftOpened = false;
+
+function openGiftStage() {
+    cakeArea.style.transition = 'opacity .7s ease, transform .7s ease';
+    cakeArea.style.opacity = '0';
+    cakeArea.style.transform = 'translateY(-18px) scale(.9)';
+    candlePrompt.style.opacity = '0';
+    setTimeout(() => {
+        cakeArea.style.display = 'none';
+        candlePrompt.style.display = 'none';
+        giftStage.style.display = 'block';
+        giftStage.style.animation = 'heartAppear .8s ease both';
+    }, 720);
+}
+
+candleGroups.forEach((candle) => {
+    candle.addEventListener('click', () => {
+        if (candle.classList.contains('extinguished') || extinguishedCandles >= 3) return;
+        candle.classList.add('extinguished');
+        extinguishedCandles++;
+        if (extinguishedCandles === 3) {
+            candlePrompt.innerHTML = 'آرزوت رو کردی؟ 🌟';
+            setTimeout(openGiftStage, 850);
+        }
+    });
+});
+
+function openGift() {
+    if (giftOpened) return;
+    giftOpened = true;
+    giftBox.classList.add('open');
+    document.getElementById('giftPrompt').style.display = 'block';
+    filmLink.style.display = 'block';
+    returnToCake.style.display = 'block';
+    document.getElementById('giftPrompt').innerHTML =
+        'برای بهترین روز سال 🎁<br>اگه خواستی فیلم زیبای<br><strong>Little Women</strong> رو ببین 🌸';
+}
+giftBox.addEventListener('click', openGift);
+giftBox.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openGift();
+    }
+});
+
+// ساخت هشت تکه‌ی کامل؛ هر تکه سطح بالا و دیواره‌ی جلویی خودش را دارد
+const slicesGroup = document.getElementById('cakeSlices');
+const cakeArea = document.getElementById('cakeArea');
+const cakeCounter = document.getElementById('cakeCounter');
+const cakeInstruction = document.getElementById('cakeInstruction');
+const starHeart = document.getElementById('starHeart');
+let slicesLeft = 8;
+let cakeCuttingEnabled = false;
+const cx = 160, cy = 128, rx = 105, ry = 56;
+const sideDepth = 54;
+
+function pointOnEllipse(angle, yOffset = 0) {
+    return {
+        x: cx + rx * Math.cos(angle),
+        y: cy + ry * Math.sin(angle) + yOffset
+    };
+}
+
+function makeSvg(tag, attrs) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+    return el;
+}
+
+for (let i = 0; i < 8; i++) {
+    const a1 = (-Math.PI / 2) + i * (Math.PI / 4);
+    const a2 = a1 + Math.PI / 4;
+    const group = makeSvg('g', {
+        class: 'cake-slice',
+        tabindex: '0',
+        role: 'button',
+        'aria-label': 'برداشتن تکه کیک'
+    });
+
+    // دیواره‌ی جلویی متعلق به همین تکه است، نه یک لایه‌ی صورتیِ مشترک
+    const frontStart = Math.max(a1, 0);
+    const frontEnd = Math.min(a2, Math.PI);
+    if (frontEnd > frontStart) {
+        const steps = 7;
+        const topPts = [];
+        const bottomPts = [];
+        for (let j = 0; j <= steps; j++) {
+            const a = frontStart + (frontEnd - frontStart) * j / steps;
+            topPts.push(pointOnEllipse(a));
+            bottomPts.push(pointOnEllipse(a, sideDepth));
+        }
+        let sideD = `M ${topPts[0].x} ${topPts[0].y}`;
+        for (let j = 1; j < topPts.length; j++) sideD += ` L ${topPts[j].x} ${topPts[j].y}`;
+        for (let j = bottomPts.length - 1; j >= 0; j--) sideD += ` L ${bottomPts[j].x} ${bottomPts[j].y}`;
+        sideD += ' Z';
+
+        group.appendChild(makeSvg('path', {
+            d: sideD,
+            fill: i % 2 === 0 ? '#c87998' : '#b96d8d',
+            stroke: '#f8dce7',
+            'stroke-width': '1.4',
+            'stroke-linejoin': 'round'
+        }));
+
+        let stripeD = '';
+        for (let j = 0; j <= steps; j++) {
+            const a = frontStart + (frontEnd - frontStart) * j / steps;
+            const p = pointOnEllipse(a, sideDepth * .43);
+            stripeD += `${j === 0 ? 'M' : ' L'} ${p.x} ${p.y}`;
+        }
+        group.appendChild(makeSvg('path', {
+            d: stripeD,
+            fill: 'none',
+            stroke: '#ffeaf0',
+            'stroke-width': '5',
+            'stroke-linecap': 'round',
+            opacity: '.85',
+            'pointer-events': 'none'
+        }));
+    }
+
+    const p1 = pointOnEllipse(a1);
+    const p2 = pointOnEllipse(a2);
+    group.appendChild(makeSvg('path', {
+        d: `M ${cx} ${cy} L ${p1.x} ${p1.y} A ${rx} ${ry} 0 0 1 ${p2.x} ${p2.y} Z`,
+        fill: i % 2 === 0 ? 'url(#sliceA)' : 'url(#sliceB)',
+        stroke: '#fff0e8',
+        'stroke-width': '1.8',
+        'stroke-linejoin': 'round'
+    }));
+
+    const mid = (a1 + a2) / 2;
+    const sprinklePoint = pointOnEllipse(mid);
+    for (let j = 0; j < 2; j++) {
+        const t = .42 + j * .17;
+        group.appendChild(makeSvg('circle', {
+            cx: cx + (sprinklePoint.x - cx) * t,
+            cy: cy + (sprinklePoint.y - cy) * t,
+            r: '2.1',
+            fill: j === 0 ? '#fff9e8' : '#d78aa8',
+            'pointer-events': 'none'
+        }));
+    }
+
+    group.addEventListener('click', () => removeSlice(group, i));
+    group.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            removeSlice(group, i);
+        }
+    });
+    slicesGroup.appendChild(group);
+}
+
+returnToCake.addEventListener('click', () => {
+    giftStage.style.display = 'none';
+    cakeArea.style.display = 'flex';
+    document.getElementById('cakeCandles').style.display = 'none';
+    cakeCuttingEnabled = true;
+    cakeCounter.style.display = 'block';
+    cakeInstruction.style.display = 'block';
+    cakeArea.style.opacity = '1';
+    cakeArea.style.transform = 'translateY(-8px)';
+    cakeArea.style.transition = 'opacity .7s ease, transform .7s ease';
+    cakeArea.style.animation = 'cakeFloat 3.5s ease-in-out infinite';
+    starHeart.classList.remove('show');
+    starHeart.style.display = 'none';
+    // همان هشت تکه و همان متن‌های قبلی، برای مرحله‌ی دوم کیک
+    slicesLeft = 8;
+    cakeCounter.textContent = '۸ تکه مونده';
+    cakeInstruction.textContent = 'روی کیک بزن تا تکه‌ها یکی‌یکی کم بشن ✨';
+    document.querySelectorAll('.cake-slice').forEach((slice) => {
+        slice.classList.remove('removing');
+        slice.style.transform = '';
+        slice.style.opacity = '1';
+        slice.style.pointerEvents = '';
+    });
+    // شمع‌ها در مرحله‌ی دوم خاموش می‌مانند.
+    candlePrompt.style.display = 'none';
+});
+
+function removeSlice(slice, index) {
+    if (!cakeCuttingEnabled || slice.classList.contains('removing') || slicesLeft <= 0) return;
+
+    const angle = (-Math.PI / 2) + (index + .5) * (Math.PI / 4);
+    const dx = Math.cos(angle) * 55;
+    const dy = Math.sin(angle) * 45;
+    slice.style.transform = `translate(${dx}px, ${dy}px) rotate(${index % 2 ? 13 : -13}deg)`;
+    slice.classList.add('removing');
+    slicesLeft--;
+
+    const numberText = ['۷','۶','۵','۴','۳','۲','۱','۰'];
+    cakeCounter.textContent = slicesLeft === 0 ? 'تموم شد ✨' : `${numberText[8 - slicesLeft - 1]} تکه مونده`;
+    if (slicesLeft === 0) {
+        cakeInstruction.textContent = 'یه آرزوی قشنگ کن 🌟';
+        document.getElementById('cakeCandles').style.opacity = '0';
+        setTimeout(showStarHeart, 850);
+    } else {
+        cakeInstruction.textContent = 'یه تکه دیگه هم بردار ✨';
+    }
+}
+
+function showStarHeart() {
+    cakeArea.style.transition = 'opacity .8s ease, transform .8s ease';
+    cakeArea.style.opacity = '0';
+    cakeArea.style.transform = 'translateY(-25px) scale(.8)';
+    setTimeout(() => {
+        cakeArea.style.display = 'none';
+        starHeart.style.display = 'flex';
+        starHeart.classList.add('show');
+        createHeartStars();
+    }, 850);
+}
+
+function createHeartStars() {
+    const group = document.getElementById('heartStars');
+    const points = [];
+    // نقاط ستاره‌ای روی منحنی قلب
+    for (let t = 0; t < Math.PI * 2; t += .16) {
+        const x = 16 * Math.pow(Math.sin(t), 3);
+        const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+        points.push({x: 140 + x * 6.1, y: 112 - y * 6.1});
+    }
+    points.forEach((p, i) => {
+        const star = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        star.setAttribute('cx', p.x);
+        star.setAttribute('cy', p.y);
+        star.setAttribute('r', i % 4 === 0 ? '2.7' : '1.7');
+        star.setAttribute('opacity', String(.55 + (i % 5) * .09));
+        group.appendChild(star);
+    });
+    // چند ستاره‌ی درخشان داخل قلب
+    for (let i = 0; i < 18; i++) {
+        const star = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        const x = 82 + (i * 37 % 116);
+        const y = 75 + (i * 29 % 85);
+        star.setAttribute('d', `M${x} ${y-4} L${x+1.2} ${y-1.2} L${x+4} ${y} L${x+1.2} ${y+1.2} L${x} ${y+4} L${x-1.2} ${y+1.2} L${x-4} ${y} L${x-1.2} ${y-1.2} Z`);
+        star.setAttribute('opacity', '.9');
+        group.appendChild(star);
+    }
+}
+
+
+const musicFallback = document.getElementById('musicFallback');
+const birthdayMusicForFallback = document.getElementById('birthdayMusic');
+if (musicFallback && birthdayMusicForFallback) {
+    birthdayMusicForFallback.addEventListener('error', () => {
+        musicFallback.style.display = 'block';
+    });
+    birthdayMusicForFallback.addEventListener('play', () => {
+        musicFallback.style.display = 'none';
+    });
+    musicFallback.addEventListener('click', () => {
+        birthdayMusicForFallback.play().catch(() => {});
+    });
+}
+
+</script>
+
+</body>
+</html>
