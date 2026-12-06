@@ -99,6 +99,57 @@ body {
     box-shadow: 0 3px 12px #0003;
 }
 
+/* تایمر کوچک یادگاری، درست بالای دکمه پخش آهنگ */
+.countdown-note {
+    display: none;
+    position: fixed;
+    left: 50%;
+    bottom: 47px;
+    transform: translateX(-50%);
+    z-index: 29;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    padding: 7px 12px 6px;
+    border: 1px solid #ffe6b766;
+    border-radius: 14px;
+    background: #172b50ed;
+    color: #fff4df;
+    text-align: center;
+    font-family: inherit;
+    box-shadow: 0 3px 12px #0003;
+    backdrop-filter: blur(8px);
+}
+.countdown-title {
+    color: #ffe6b7;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-bottom: 3px;
+}
+.countdown-values {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    direction: rtl;
+    color: #fff8e9;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+.countdown-unit { display: inline-flex; gap: 3px; align-items: baseline; }
+.countdown-unit small {
+    color: #e9cbd7;
+    font-size: 9px;
+    font-weight: 500;
+}
+.countdown-message {
+    color: #e9d8e2;
+    font-size: 9px;
+    line-height: 1.5;
+    margin-top: 3px;
+}
+
 .instruction {
     font-size: 17px;
     color: #ffe6d8;
@@ -415,6 +466,16 @@ body {
 <audio id="birthdayMusic" src="music.mp3" preload="auto" loop></audio>
 
 
+<div class="countdown-note" id="birthdayCountdown" aria-live="off">
+    <div class="countdown-title">یادگاری برای تولد بعدی 🎁</div>
+    <div class="countdown-values" dir="rtl">
+        <span class="countdown-unit"><span id="countDays">۰</span><small>روز</small></span>
+        <span class="countdown-unit"><span id="countHours">۰۰</span><small>ساعت</small></span>
+        <span class="countdown-unit"><span id="countMinutes">۰۰</span><small>دقیقه</small></span>
+        <span class="countdown-unit"><span id="countSeconds">۰۰</span><small>ثانیه</small></span>
+    </div>
+    <div class="countdown-message">امید دارم تا اون موقع بهترین نسخه خودتو میسازی 🌸</div>
+</div>
 <button class="music-fallback" id="musicFallback" type="button">اگه آهنگ پلی نشد این گزینه رو بزن😅</button>
 
 <section id="intro">
@@ -576,6 +637,49 @@ const intro = document.getElementById('intro');
 const birthday = document.getElementById('birthday');
 const dragNumber = document.getElementById('dragNumber');
 const target = document.getElementById('target');
+const birthdayCountdown = document.getElementById('birthdayCountdown');
+const countdownFields = {
+    days: document.getElementById('countDays'),
+    hours: document.getElementById('countHours'),
+    minutes: document.getElementById('countMinutes'),
+    seconds: document.getElementById('countSeconds')
+};
+const countdownStart = new Date(2026, 11, 8, 0, 0, 0, 0);
+const countdownEnd = new Date(2027, 11, 8, 0, 0, 0, 0);
+const persianDigits = new Intl.NumberFormat('fa-IR', {useGrouping: false});
+let countdownInterval;
+
+function updateBirthdayCountdown() {
+    const now = new Date();
+    const targetDate = now < countdownStart ? countdownStart : countdownEnd;
+    const remaining = Math.max(0, targetDate.getTime() - now.getTime());
+    const totalSeconds = Math.floor(remaining / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    countdownFields.days.textContent = persianDigits.format(days);
+    countdownFields.hours.textContent = persianDigits.format(hours).padStart(2, '۰');
+    countdownFields.minutes.textContent = persianDigits.format(minutes).padStart(2, '۰');
+    countdownFields.seconds.textContent = persianDigits.format(seconds).padStart(2, '۰');
+
+    if (now >= countdownEnd && countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+    }
+}
+
+function showMusicControls() {
+    const fallback = document.getElementById('musicFallback');
+    fallback.style.display = 'block';
+    if (birthdayCountdown) birthdayCountdown.style.display = 'block';
+    if (!countdownInterval) {
+        updateBirthdayCountdown();
+        countdownInterval = setInterval(updateBirthdayCountdown, 1000);
+    }
+}
+
 
 let dragging = false;
 let startX = 0;
@@ -620,7 +724,7 @@ dragNumber.addEventListener('pointerup', (e) => {
 
         // نمایش همیشگی گزینه کوچک در پایین صفحه؛ برای مواقعی که پخش خودکار انجام نشود
         const fallbackButton = document.getElementById('musicFallback');
-        if (fallbackButton) fallbackButton.style.display = 'block';
+        showMusicControls();
 
         // شروع موسیقی دقیقاً بعد از قرار گرفتن ۱ روی ۱۸؛ پخش تا پایان سایت تکرار می‌شود
         const birthdayMusic = document.getElementById('birthdayMusic');
@@ -630,7 +734,7 @@ dragNumber.addEventListener('pointerup', (e) => {
             birthdayMusic.play().catch(() => {
                 // اگر مرورگر پخش خودکار را مسدود کرد، دکمه کوچک پایین صفحه نمایش داده می‌شود.
                 const fallback = document.getElementById('musicFallback');
-                if (fallback) fallback.style.display = 'block';
+                showMusicControls();
             });
         }
 
@@ -944,7 +1048,7 @@ const musicFallback = document.getElementById('musicFallback');
 const birthdayMusicForFallback = document.getElementById('birthdayMusic');
 if (musicFallback && birthdayMusicForFallback) {
     birthdayMusicForFallback.addEventListener('error', () => {
-        musicFallback.style.display = 'block';
+        showMusicControls();
     });
     musicFallback.addEventListener('click', () => {
         birthdayMusicForFallback.play().catch(() => {});
