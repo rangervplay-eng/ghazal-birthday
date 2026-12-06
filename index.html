@@ -77,6 +77,28 @@ body {
     cursor: grabbing;
 }
 
+/* دکمه کوچک پخش آهنگ؛ بعد از ورود به صفحه تولد نمایش داده می‌شود */
+.music-fallback {
+    display: none;
+    position: fixed;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: max-content;
+    max-width: calc(100% - 24px);
+    padding: 6px 11px;
+    border: 1px solid #ffffff55;
+    border-radius: 999px;
+    background: #ffffffdf;
+    color: #432238;
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 1.5;
+    cursor: pointer;
+    box-shadow: 0 3px 12px #0003;
+}
+
 .instruction {
     font-size: 17px;
     color: #ffe6d8;
@@ -368,17 +390,20 @@ body {
 
 .music-fallback {
     position: fixed;
-    left: 14px;
-    bottom: 14px;
-    z-index: 20;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    z-index: 30;
     display: none;
     border: 1px solid #ffffff55;
     border-radius: 999px;
-    padding: 9px 14px;
+    padding: 6px 11px;
     color: #fff4df;
-    background: #172b50dd;
+    background: #172b50eF;
     font: inherit;
-    font-size: 13px;
+    font-size: 10px;
+    line-height: 1.5;
+    white-space: nowrap;
     cursor: pointer;
 }
 
@@ -390,14 +415,14 @@ body {
 <audio id="birthdayMusic" src="music.mp3" preload="auto" loop></audio>
 
 
-<button class="music-fallback" id="musicFallback" type="button">▶ پخش آهنگ</button>
+<button class="music-fallback" id="musicFallback" type="button">اگه آهنگ پلی نشد این گزینه رو بزن😅</button>
 
 <section id="intro">
     <div class="numbers">
         <div class="number-card" id="target">۱۸</div>
-        <div class="number-card" id="dragNumber">۹</div>
+        <div class="number-card" id="dragNumber">۱</div>
     </div>
-    <p class="instruction">لطفاً ۹ رو روی ۱۸ بذار 🌸</p>
+    <p class="instruction">لطفاً ۱ رو روی ۱۸ بذار 🌸</p>
 </section>
 
 <section id="birthday">
@@ -565,13 +590,19 @@ dragNumber.addEventListener('pointerup', (e) => {
         target.textContent = '۱۹';
         dragNumber.style.display = 'none';
 
-        // شروع موسیقی دقیقاً بعد از قرار گرفتن ۹ روی ۱۸؛ پخش تا پایان سایت تکرار می‌شود
+        // نمایش همیشگی گزینه کوچک در پایین صفحه؛ برای مواقعی که پخش خودکار انجام نشود
+        const fallbackButton = document.getElementById('musicFallback');
+        if (fallbackButton) fallbackButton.style.display = 'block';
+
+        // شروع موسیقی دقیقاً بعد از قرار گرفتن ۱ روی ۱۸؛ پخش تا پایان سایت تکرار می‌شود
         const birthdayMusic = document.getElementById('birthdayMusic');
         if (birthdayMusic) {
             birthdayMusic.loop = true;
             birthdayMusic.currentTime = 0;
             birthdayMusic.play().catch(() => {
-                // در صورت محدودیت مرورگر، کاربر می‌تواند از دکمهٔ پخش استفاده کند.
+                // اگر مرورگر پخش خودکار را مسدود کرد، دکمه کوچک پایین صفحه نمایش داده می‌شود.
+                const fallback = document.getElementById('musicFallback');
+                if (fallback) fallback.style.display = 'block';
             });
         }
 
@@ -860,9 +891,6 @@ const birthdayMusicForFallback = document.getElementById('birthdayMusic');
 if (musicFallback && birthdayMusicForFallback) {
     birthdayMusicForFallback.addEventListener('error', () => {
         musicFallback.style.display = 'block';
-    });
-    birthdayMusicForFallback.addEventListener('play', () => {
-        musicFallback.style.display = 'none';
     });
     musicFallback.addEventListener('click', () => {
         birthdayMusicForFallback.play().catch(() => {});
