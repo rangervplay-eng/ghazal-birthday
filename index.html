@@ -500,9 +500,9 @@ body {
         🕯️روی شمع ها بزن تا خاموش بشه🕯️
     </div>
 
-    <div id="giftStage" style="display:none; width:min(340px,94vw); margin-top:22px; text-align:center; z-index:5;">
+    <div id="giftStage" style="display:none; width:min(360px,94vw); margin-top:10px; text-align:center; z-index:5;">
         <div id="giftBox" role="button" tabindex="0" aria-label="باز کردن جعبه هدیه"
-             style="width:230px; height:180px; margin:0 auto 18px; position:relative; cursor:pointer; filter:drop-shadow(0 16px 24px #0008);">
+             style="width:230px; height:180px; margin:0 auto 18px; position:relative; cursor:pointer; filter:drop-shadow(0 16px 24px #0008); transition:transform .75s cubic-bezier(.2,.8,.2,1), opacity .55s ease;">
             <div style="position:absolute; left:18px; right:18px; bottom:0; height:112px; border-radius:10px 10px 16px 16px; background:linear-gradient(145deg,#f6c5d3,#c9789a); border:2px solid #ffe7ed; overflow:hidden;">
                 <div style="position:absolute; left:calc(50% - 13px); top:0; width:26px; height:100%; background:linear-gradient(90deg,#d7a34f,#ffe6a2,#c98b35);"></div>
             </div>
@@ -513,15 +513,43 @@ body {
                 <div style="position:absolute; left:calc(50% - 28px); top:-29px; width:56px; height:34px; border:8px solid #e6b65f; border-radius:50% 50% 50% 8px; transform:rotate(18deg);"></div>
             </div>
         </div>
-        <p id="giftPrompt" style="display:none; color:#fff0d7; font-size:16px; line-height:2; text-shadow:0 2px 12px #0009;">برای بهترین روز سال 🎁<br>اگه خواستی فیلم زیبای<br><strong>Little Women</strong> رو ببین 🌸</p>
-        <div id="giftActions" style="display:flex; flex-direction:row-reverse; justify-content:space-between; align-items:center; gap:10px; width:100%; margin-top:18px; direction:rtl;">
-            <a id="filmLink" href="https://www.filimo.com/m/pgRcj/%D8%B2%D9%86%D8%A7%D9%86_%DA%A9%D9%88%DA%86%D9%83" target="_blank" rel="noopener noreferrer"
-               style="display:none; margin:0; width:max-content; max-width:58%; padding:10px 18px; border-radius:999px; color:#432238; background:linear-gradient(135deg,#ffe6b7,#e9b7c8); text-decoration:none; font-weight:700; text-align:center;">
-               تماشای فیلم
-            </a>
+
+        <p id="giftPrompt" style="display:none; color:#fff0d7; font-size:16px; line-height:2; text-shadow:0 2px 12px #0009; margin-bottom:12px;">یه کادوی کوچیک برات دارم 🎁</p>
+
+        <div id="giftActions" style="display:none; justify-content:center; align-items:center; flex-wrap:wrap; gap:12px; width:100%; margin-top:12px; direction:rtl;">
+            <button id="smallGiftButton" type="button"
+               style="border:1px solid #ffe6b788; border-radius:999px; padding:11px 22px; color:#432238; background:linear-gradient(135deg,#ffe6b7,#e9b7c8); font:inherit; font-weight:700; cursor:pointer; box-shadow:0 7px 22px #0003;">
+               کادو ناچیز 🎁
+            </button>
             <button id="returnToCake" type="button"
-               style="display:none; margin:0; border:1px solid #ffffff66; border-radius:999px; padding:10px 22px; color:#fff4df; background:#ffffff18; font:inherit; cursor:pointer; white-space:nowrap;">
+               style="border:1px solid #ffffff66; border-radius:999px; padding:11px 24px; color:#fff4df; background:#ffffff18; font:inherit; cursor:pointer; white-space:nowrap;">
                ادامه ✨
+            </button>
+        </div>
+
+        <div id="booksPanel" style="display:none; opacity:0; transform:translateY(18px) scale(.96); transition:opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1); width:100%; padding:18px 14px 16px; border:1px solid #ffe6b766; border-radius:24px; background:linear-gradient(145deg,#ffffff18,#ffffff08); box-shadow:0 18px 45px #0005; backdrop-filter:blur(12px);">
+            <div style="color:#ffe8b5; font-size:12px; letter-spacing:2px; margin-bottom:5px;">A LITTLE GIFT FOR YOU</div>
+            
+            <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; direction:rtl;">
+                <div style="min-width:0; padding:12px 6px; border-radius:15px; background:linear-gradient(160deg,#6c344b,#321c36); border:1px solid #f3c6d566; box-shadow:0 8px 18px #0003;">
+                    <div style="height:76px; display:flex; align-items:center; justify-content:center; border:1px solid #f6d9bd99; background:linear-gradient(145deg,#8c5262,#3e263e); color:#ffe8c9; font-size:27px; margin-bottom:9px; border-radius:7px;">✦</div>
+                    <div style="color:#fff0d7; font-size:12px; font-weight:800; line-height:1.8;">شب‌های روشن</div>
+                    <div style="color:#e9cbd7; font-size:10px; line-height:1.7; margin-top:4px;">فئودور داستایفسکی</div>
+                </div>
+                <div style="min-width:0; padding:12px 6px; border-radius:15px; background:linear-gradient(160deg,#5d3451,#241d3b); border:1px solid #cbb6e566; box-shadow:0 8px 18px #0003;">
+                    <div style="height:76px; display:flex; align-items:center; justify-content:center; border:1px solid #e7c9e899; background:linear-gradient(145deg,#76516e,#332542); color:#f9e2f1; font-size:27px; margin-bottom:9px; border-radius:7px;">❀</div>
+                    <div style="color:#fff0d7; font-size:12px; font-weight:800; line-height:1.8;">رنگ ارغوانی</div>
+                    <div style="color:#e9cbd7; font-size:10px; line-height:1.7; margin-top:4px;">آلیس واکر</div>
+                </div>
+                <div style="min-width:0; padding:12px 6px; border-radius:15px; background:linear-gradient(160deg,#40546c,#202b46); border:1px solid #c4d8ef66; box-shadow:0 8px 18px #0003;">
+                    <div style="height:76px; display:flex; align-items:center; justify-content:center; border:1px solid #d7e8f099; background:linear-gradient(145deg,#536e83,#26384c); color:#e4f1ff; font-size:27px; margin-bottom:9px; border-radius:7px;">◇</div>
+                    <div style="color:#fff0d7; font-size:12px; font-weight:800; line-height:1.8;">حباب شیشه</div>
+                    <div style="color:#e9cbd7; font-size:10px; line-height:1.7; margin-top:4px;">سیلویا پلات</div>
+                </div>
+            </div>
+            <button id="backToGift" type="button"
+               style="margin-top:17px; border:1px solid #ffffff66; border-radius:999px; padding:10px 27px; color:#fff4df; background:#ffffff18; font:inherit; cursor:pointer;">
+               برگشت ↩️
             </button>
         </div>
     </div>
@@ -640,7 +668,6 @@ const candleGroups = Array.from(document.querySelectorAll('#cakeCandles .candle'
 const candlePrompt = document.getElementById('candlePrompt');
 const giftStage = document.getElementById('giftStage');
 const giftBox = document.getElementById('giftBox');
-const filmLink = document.getElementById('filmLink');
 const returnToCake = document.getElementById('returnToCake');
 let extinguishedCandles = 0;
 let giftOpened = false;
@@ -675,10 +702,7 @@ function openGift() {
     giftOpened = true;
     giftBox.classList.add('open');
     document.getElementById('giftPrompt').style.display = 'block';
-    filmLink.style.display = 'block';
-    returnToCake.style.display = 'block';
-    document.getElementById('giftPrompt').innerHTML =
-        'برای بهترین روز سال 🎁<br>اگه خواستی فیلم زیبای<br><strong>Little Women</strong> رو ببین 🌸';
+    document.getElementById('giftActions').style.display = 'flex';
 }
 giftBox.addEventListener('click', openGift);
 giftBox.addEventListener('keydown', (event) => {
@@ -796,6 +820,36 @@ for (let i = 0; i < 8; i++) {
     });
     slicesGroup.appendChild(group);
 }
+
+const smallGiftButton = document.getElementById('smallGiftButton');
+const booksPanel = document.getElementById('booksPanel');
+const backToGift = document.getElementById('backToGift');
+
+smallGiftButton.addEventListener('click', () => {
+    giftBox.style.transform = 'translateX(-125vw) rotate(-12deg) scale(.72)';
+    giftBox.style.opacity = '0';
+    giftBox.style.display = 'none';
+    document.getElementById('giftPrompt').style.display = 'none';
+    document.getElementById('giftActions').style.display = 'none';
+    booksPanel.style.display = 'block';
+    requestAnimationFrame(() => {
+        booksPanel.style.opacity = '1';
+        booksPanel.style.transform = 'translateY(0) scale(1)';
+    });
+});
+
+backToGift.addEventListener('click', () => {
+    booksPanel.style.opacity = '0';
+    booksPanel.style.transform = 'translateY(18px) scale(.96)';
+    setTimeout(() => {
+        booksPanel.style.display = 'none';
+        giftBox.style.display = 'block';
+        giftBox.style.transform = 'translateX(0) rotate(0) scale(1)';
+        giftBox.style.opacity = '1';
+        document.getElementById('giftPrompt').style.display = 'block';
+        document.getElementById('giftActions').style.display = 'flex';
+    }, 480);
+});
 
 returnToCake.addEventListener('click', () => {
     giftStage.style.display = 'none';
